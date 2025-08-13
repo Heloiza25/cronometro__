@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronômetro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #6464db;
+        }
+        
+        .cronometro {
+            text-align: center;
+            font-size: 2em;
+            background-color: #857f7f;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(248, 245, 245, 0.1);
+        }
+        
+        .time {
+            font-size: 3em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cronometro">
+        <h1>Cronômetro</h1>
+        <div id="timer" class="time">0 dias, 0horas, 0minutos, 0segundos</div>
+    </div>
+
+    <script>
+        let startTime = Date.now();
+
+        function updateTimer() {
+            let elapsedTime = Date.now() - startTime; // tempo decorrido
+            let dias = Math.floor(elapsedTime / (1000 * 60 * 60 * 24)); // dias
+            let horas = Math.floor((elapsedTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)); // horas
+            let minutos = Math.floor((elapsedTime % (1000 * 60 * 60)) / (1000 * 60)); // minutos
+            let segundos = Math.floor((elapsedTime % (1000 * 60)) / 1000); // segundos
+
+            document.getElementById('timer').textContent = `${dias} dias, ${horas} horas, ${minutos} minutos, ${segundos} segundos`;
+        }
+
+        setInterval(updateTimer, 1000); // Atualiza a cada segundo
+    </script>
+</body>
+
+</html>
